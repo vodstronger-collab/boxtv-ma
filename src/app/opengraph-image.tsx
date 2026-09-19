@@ -34,7 +34,6 @@ export default async function OpenGraphImage() {
             background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)",
           }}
         />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} width={220} height={220} alt="Boxtv.ma" />
         <div
           style={{

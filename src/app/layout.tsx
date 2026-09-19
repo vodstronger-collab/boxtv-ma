@@ -55,6 +55,10 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   category: "Entertainment",
   referrer: "origin-when-cross-origin",
+  icons: {
+    icon: [{ url: "/icon", type: "image/png", sizes: "32x32" }],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
+  },
   robots: PUBLIC_ROBOTS,
   alternates: {
     canonical: SITE_URL,
