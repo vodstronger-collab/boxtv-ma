@@ -1,20 +1,22 @@
 import { SITE_URL } from "./constants";
 import { legalPages } from "./legal";
 import { blogPostPath, blogPosts } from "./blog";
+import { LOCALE_PREFIX, withLocale } from "./locale";
 
 /**
- * Canonical French URL slugs — single source of truth for SEO, nav, sitemap, redirects.
+ * Canonical French URL slugs — single source of truth for SEO, nav, sitemap.
+ * All public pages are under `/fr` by default (no redirect required).
  * No trailing slash (matches next.config trailingSlash: false).
  */
 export const PATHS = {
-  home: "/",
-  abonnement: "/abonnement-iptv",
-  fonctionnalites: "/fonctionnalites",
-  guide: "/guide",
-  faq: "/faq",
-  blog: "/blog",
-  contact: "/contact",
-  planDuSite: "/sitemap-html",
+  home: LOCALE_PREFIX,
+  abonnement: withLocale("/abonnement-iptv"),
+  fonctionnalites: withLocale("/fonctionnalites"),
+  guide: withLocale("/guide"),
+  faq: withLocale("/faq"),
+  blog: withLocale("/blog"),
+  contact: withLocale("/contact"),
+  planDuSite: withLocale("/sitemap-html"),
   fluxRss: "/flux.xml",
   fluxAtom: "/atom.xml",
   sitemapXml: "/sitemap.xml",
@@ -36,7 +38,7 @@ export type PublicRoute = {
 /** Bump when marketing content ships — drives sitemap lastmod. */
 export const SITE_CONTENT_LASTMOD = "2026-09-19";
 
-/** Public indexable routes with French slugs only. */
+/** Public indexable routes with `/fr` French slugs. */
 export const publicRoutes: PublicRoute[] = [
   { path: PATHS.home, changeFrequency: "daily", priority: 1, lastmod: SITE_CONTENT_LASTMOD },
   {
@@ -73,7 +75,7 @@ export const publicRoutes: PublicRoute[] = [
     lastmod: post.date,
   })),
   ...legalPages.map((page) => ({
-    path: `/legal/${page.path}`,
+    path: withLocale(`/legal/${page.path}`),
     changeFrequency: "yearly" as const,
     priority: 0.3,
     lastmod: SITE_CONTENT_LASTMOD,
@@ -81,11 +83,11 @@ export const publicRoutes: PublicRoute[] = [
 ];
 
 export function absolutePublicUrl(path: string): string {
-  if (!path || path === "/") return SITE_URL;
+  if (!path || path === "/") return `${SITE_URL}${LOCALE_PREFIX}`;
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/** Legacy / English slugs → French canonical destinations (301). */
+/** Legacy / English slugs → French `/fr` destinations (301). */
 export const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/guide-installation", destination: PATHS.guide },
   { source: "/pricing", destination: PATHS.abonnement },

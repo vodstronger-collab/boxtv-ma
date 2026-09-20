@@ -1,4 +1,6 @@
-﻿export type BlogExternalLink = {
+import { withLocale } from "./locale";
+
+export type BlogExternalLink = {
   href: string;
   anchor: string;
 };
@@ -24,7 +26,7 @@ export type BlogPost = {
 };
 
 export function blogPostPath(slug: string): string {
-  return `/blog/${slug}`;
+  return withLocale(`/blog/${slug}`);
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
@@ -87,9 +89,9 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedInternal: [
-      { href: "/abonnement-iptv", label: "Tarifs IPTV Boxtv.ma" },
-      { href: "/abonnement-iptv", label: "Abonnement IPTV Maroc" },
-      { href: "/guide", label: "Installation IPTV" },
+      { href: "/fr/abonnement-iptv", label: "Tarifs IPTV Boxtv.ma" },
+      { href: "/fr/abonnement-iptv", label: "Abonnement IPTV Maroc" },
+      { href: "/fr/guide", label: "Installation IPTV" },
     ],
   },
   {
@@ -146,9 +148,9 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedInternal: [
-      { href: "/abonnement-iptv", label: "Abonnement IPTV Boxtv.ma" },
-      { href: "/fonctionnalites", label: "Serveur & Anti-freeze" },
-      { href: "/faq", label: "FAQ IPTV" },
+      { href: "/fr/abonnement-iptv", label: "Abonnement IPTV Boxtv.ma" },
+      { href: "/fr/fonctionnalites", label: "Serveur & Anti-freeze" },
+      { href: "/fr/faq", label: "FAQ IPTV" },
     ],
   },
   {
@@ -205,9 +207,9 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedInternal: [
-      { href: "/abonnement-iptv", label: "Abonnement IPTV Boxtv.ma" },
-      { href: "/contact", label: "Contact support" },
-      { href: "/guide", label: "Guide d'installation" },
+      { href: "/fr/abonnement-iptv", label: "Abonnement IPTV Boxtv.ma" },
+      { href: "/fr/contact", label: "Contact support" },
+      { href: "/fr/guide", label: "Guide d'installation" },
     ],
   },
   {
@@ -231,8 +233,8 @@ export const blogPosts: BlogPost[] = [
     ],
     externalLinks: [],
     relatedInternal: [
-      { href: "/abonnement-iptv", label: "Voir les tarifs" },
-      { href: "/abonnement-iptv", label: "Abonnement IPTV Boxtv.ma" },
+      { href: "/fr/abonnement-iptv", label: "Voir les tarifs" },
+      { href: "/fr/abonnement-iptv", label: "Abonnement IPTV Boxtv.ma" },
     ],
   },
   {
@@ -255,7 +257,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     externalLinks: [],
-    relatedInternal: [{ href: "/guide", label: "Guide d'installation complet" }],
+    relatedInternal: [{ href: "/fr/guide", label: "Guide d'installation complet" }],
   },
   {
     slug: "debit-internet-4k-iptv",
@@ -277,7 +279,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     externalLinks: [],
-    relatedInternal: [{ href: "/fonctionnalites", label: "Technologie Anti-freeze" }],
+    relatedInternal: [{ href: "/fr/fonctionnalites", label: "Technologie Anti-freeze" }],
   },
   {
     slug: "iptv-casablanca-paris-madrid",
@@ -298,7 +300,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     externalLinks: [],
-    relatedInternal: [{ href: "/abonnement-iptv", label: "Abonnement IPTV Boxtv.ma" }],
+    relatedInternal: [{ href: "/fr/abonnement-iptv", label: "Abonnement IPTV Boxtv.ma" }],
   },
   {
     slug: "garantie-45-jours-boxtv-ma",
@@ -319,7 +321,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     externalLinks: [],
-    relatedInternal: [{ href: "/contact", label: "Contacter le support" }],
+    relatedInternal: [{ href: "/fr/contact", label: "Contacter le support" }],
   },
   {
     slug: "vod-180000-contenus-boxtv-ma",
@@ -340,7 +342,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     externalLinks: [],
-    relatedInternal: [{ href: "/abonnement-iptv", label: "Pack VIP & tarifs" }],
+    relatedInternal: [{ href: "/fr/abonnement-iptv", label: "Pack VIP & tarifs" }],
   },
   {
     slug: "iptv-subscription-uk-comparatif",
@@ -361,7 +363,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     externalLinks: [],
-    relatedInternal: [{ href: "/abonnement-iptv", label: "Formules Boxtv.ma" }],
+    relatedInternal: [{ href: "/fr/abonnement-iptv", label: "Formules Boxtv.ma" }],
   },
   {
     slug: "best-iptv-services-2026",
@@ -382,6 +384,6 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     externalLinks: [],
-    relatedInternal: [{ href: "/", label: "Découvrir Boxtv.ma" }],
+    relatedInternal: [{ href: "/fr", label: "Découvrir Boxtv.ma" }],
   },
 ];

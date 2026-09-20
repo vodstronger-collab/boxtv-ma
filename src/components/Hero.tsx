@@ -1,13 +1,12 @@
-﻿"use client";
-
-import Link from "next/link";
+﻿import Link from "next/link";
 import { whatsappUrl } from "@/lib/constants";
 import { PATHS } from "@/lib/routes";
 import { DiamondIcon, Logo } from "@/components/layout/Logo";
-import { useI18n } from "@/lib/i18n/LanguageProvider";
+import { fr } from "@/lib/i18n/dictionaries";
 
+/** Server-rendered hero — critical for LCP (no client hydration on H1). */
 export function Hero() {
-  const { t } = useI18n();
+  const t = fr;
 
   return (
     <section className="relative overflow-hidden border-b border-white/10 bg-[#050505]">
@@ -17,14 +16,10 @@ export function Hero() {
       />
       <div aria-hidden className="marvel-halftone pointer-events-none absolute inset-0 opacity-80" />
       <div aria-hidden className="marvel-slash pointer-events-none absolute inset-0" />
-      <div
-        aria-hidden
-        className="animate-glint pointer-events-none absolute inset-y-[20%] left-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent"
-      />
       <div className="container-page relative grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
-        <div className="animate-rise space-y-6">
+        <div className="space-y-6">
           <Logo size="lg" priority />
-          <h1 className="font-display text-4xl leading-[1.08] tracking-tight text-white md:text-5xl lg:text-6xl">
+          <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white md:text-5xl lg:text-6xl">
             {t.hero.h1}
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-[var(--text-muted)]">{t.hero.lead}</p>
@@ -59,13 +54,13 @@ export function Hero() {
   );
 }
 
-export function HeroVisual() {
-  const { t } = useI18n();
+function HeroVisual() {
+  const t = fr;
 
   return (
-    <div className="animate-rise relative" style={{ animationDelay: "120ms" }}>
+    <div className="relative">
       <div className="absolute -inset-6 rounded-xl bg-[radial-gradient(circle,rgba(255,255,255,0.14),transparent_60%)] blur-2xl" />
-      <div className="panel relative overflow-hidden p-2 border-white/15 shadow-[0_40px_100px_rgba(0,0,0,0.8)]">
+      <div className="panel relative overflow-hidden border-white/15 p-2 shadow-[0_40px_100px_rgba(0,0,0,0.8)]">
         <div
           className="relative aspect-[16/10] overflow-hidden"
           role="img"
@@ -76,9 +71,9 @@ export function HeroVisual() {
         >
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,0.18),transparent_45%),linear-gradient(155deg,#111_0%,#050505_50%,#18181b_100%)]" />
           <div className="marvel-halftone absolute inset-0 opacity-70" />
-          <div className="animate-glint absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/50 to-transparent" />
-          <div className="absolute left-5 top-5 right-5 flex items-center justify-between gap-3 border border-white/15 bg-black/55 p-3 backdrop-blur-md">
+          <div className="absolute left-5 right-5 top-5 flex items-center justify-between gap-3 border border-white/15 bg-black/55 p-3 backdrop-blur-md">
             <div className="flex items-center gap-2">
               <DiamondIcon size={32} />
               <span className="font-display text-sm font-semibold tracking-tight text-white">

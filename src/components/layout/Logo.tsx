@@ -81,9 +81,7 @@ export function Logo({
     >
       <DiamondMark size={s.mark} />
       {!markOnly && (
-        <span
-          className={`font-display font-semibold tracking-tight text-white ${s.text}`}
-        >
+        <span className={`font-sans font-semibold tracking-tight text-white ${s.text}`}>
           Boxtv<span className="text-zinc-400">.ma</span>
         </span>
       )}

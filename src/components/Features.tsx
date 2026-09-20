@@ -1,9 +1,7 @@
-"use client";
-
-import { useI18n } from "@/lib/i18n/LanguageProvider";
+import { fr } from "@/lib/i18n/dictionaries";
 
 export function Features() {
-  const { t } = useI18n();
+  const t = fr;
 
   return (
     <section className="section border-y border-[var(--border)] bg-[rgba(10,16,40,0.45)]">
@@ -13,7 +11,7 @@ export function Features() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {t.features.items.map((f) => (
             <article key={f.title} className="panel p-5">
-              <div className="mb-3 h-1 w-10 rounded-full bg-gradient-to-r from-[#e11d2e] to-[#3b82f6]" />
+              <div className="mb-3 h-1 w-10 rounded-full bg-gradient-to-r from-zinc-200 to-white" />
               <h3 className="mb-2 text-lg font-semibold">{f.title}</h3>
               <p className="text-sm text-[var(--text-muted)]">{f.text}</p>
             </article>

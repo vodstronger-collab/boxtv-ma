@@ -3,6 +3,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { LegalPageContent } from "@/components/legal/LegalPageContent";
 import { createMetadata } from "@/lib/metadata";
 import { getLegalPage, legalPages } from "@/lib/legal";
+import { withLocale } from "@/lib/locale";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   return createMetadata({
     title: page.metaTitle,
     description: page.metaDescription,
-    path: `/legal/${page.path}`,
+    path: withLocale(`/legal/${page.path}`),
   });
 }
 

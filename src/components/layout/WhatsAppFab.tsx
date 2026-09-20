@@ -11,7 +11,7 @@ export function WhatsAppFab() {
       href={whatsappUrl(t.common.waOrder)}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-[#052e16] shadow-[0_12px_40px_rgba(37,211,102,0.45)] transition hover:scale-[1.03]"
+      className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#075E54] px-4 py-3 text-sm font-bold text-white shadow-[0_12px_40px_rgba(7,94,84,0.5)] transition hover:scale-[1.03] hover:bg-[#064e46]"
       aria-label={t.common.fabOrder}
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

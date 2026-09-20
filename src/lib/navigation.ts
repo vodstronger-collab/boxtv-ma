@@ -1,4 +1,5 @@
 import { PATHS } from "@/lib/routes";
+import { withLocale } from "@/lib/locale";
 
 export type NavKey =
   | "home"
@@ -17,7 +18,7 @@ export type NavItem = {
   seoKey?: NavSeoKey;
 };
 
-/** Main nav — French slugs only (crawlable internal graph). */
+/** Main nav — French `/fr` slugs only (crawlable internal graph). */
 export const mainNav: NavItem[] = [
   { key: "home", href: PATHS.home, seoKey: "home" },
   { key: "pricing", href: PATHS.abonnement, seoKey: "pricing" },
@@ -38,11 +39,11 @@ export type LegalKey =
   | "refund";
 
 export const legalNav: { key: LegalKey; href: string }[] = [
-  { key: "mentions", href: "/legal/mentions-legales" },
-  { key: "terms", href: "/legal/conditions-utilisation" },
-  { key: "aup", href: "/legal/politique-utilisation-acceptable" },
-  { key: "rgpd", href: "/legal/conformite-rgpd" },
-  { key: "dmca", href: "/legal/politique-dmca" },
-  { key: "privacy", href: "/legal/politique-confidentialite" },
-  { key: "refund", href: "/legal/remboursement-et-retour" },
+  { key: "mentions", href: withLocale("/legal/mentions-legales") },
+  { key: "terms", href: withLocale("/legal/conditions-utilisation") },
+  { key: "aup", href: withLocale("/legal/politique-utilisation-acceptable") },
+  { key: "rgpd", href: withLocale("/legal/conformite-rgpd") },
+  { key: "dmca", href: withLocale("/legal/politique-dmca") },
+  { key: "privacy", href: withLocale("/legal/politique-confidentialite") },
+  { key: "refund", href: withLocale("/legal/remboursement-et-retour") },
 ];

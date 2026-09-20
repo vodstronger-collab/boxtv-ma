@@ -22,13 +22,18 @@ import "./globals.css";
 const syne = Syne({
   subsets: ["latin"],
   variable: "--font-syne",
-  display: "swap",
+  display: "optional",
+  weight: ["600", "700"],
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
-  display: "swap",
+  display: "optional",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 export const viewport: Viewport = {
@@ -61,10 +66,10 @@ export const metadata: Metadata = {
   },
   robots: PUBLIC_ROBOTS,
   alternates: {
-    canonical: SITE_URL,
+    canonical: absoluteUrl(PATHS.home),
     languages: {
-      "fr-MA": SITE_URL,
-      "x-default": SITE_URL,
+      "fr-MA": absoluteUrl(PATHS.home),
+      "x-default": absoluteUrl(PATHS.home),
     },
     types: {
       "application/rss+xml": absoluteUrl(PATHS.fluxRss),
@@ -74,7 +79,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    url: SITE_URL,
+    url: absoluteUrl(PATHS.home),
     siteName: SITE_NAME,
     locale: "fr_MA",
     alternateLocale: ["en_US", "en_GB"],

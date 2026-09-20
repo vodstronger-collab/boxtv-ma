@@ -43,3 +43,10 @@ next-env.d.ts
 build-out.txt
 
 .vercel
+
+# local audits / scrapes
+pagespeed-mobile.json
+home.html
+home.css
+_psi-check.js
+_fix-blog-fr.js

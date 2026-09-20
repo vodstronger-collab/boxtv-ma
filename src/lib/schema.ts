@@ -45,7 +45,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: absolutePublicUrl(PATHS.home),
     description:
       "Abonnement IPTV Maroc Premium — streaming HD/4K stable, Anti-freeze, activation WhatsApp 24/7.",
     inLanguage: ["fr-MA", "en"],
