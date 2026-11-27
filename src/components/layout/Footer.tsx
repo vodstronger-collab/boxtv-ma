@@ -11,7 +11,7 @@ export function Footer() {
   const { t } = useI18n();
 
   return (
-    <footer className="mt-8 border-t border-white/10 bg-[#0a0a0c]">
+    <footer className="mt-8 border-t border-[rgba(0,155,58,0.2)] bg-[#0a1610]">
       <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
           <Logo />
@@ -80,7 +80,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-black">
+      <div className="border-t border-[rgba(0,155,58,0.15)] bg-[#07110c]">
         <div className="container-page flex flex-col gap-3 py-5 text-xs text-[var(--text-muted)] md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} Boxtv.ma. {t.common.rights}

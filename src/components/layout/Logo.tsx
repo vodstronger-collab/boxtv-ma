@@ -24,26 +24,26 @@ function DiamondMark({ size }: { size: number }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
-      className="shrink-0 drop-shadow-[0_0_12px_rgba(255,255,255,0.25)]"
+      className="shrink-0 drop-shadow-[0_0_14px_rgba(0,155,58,0.4)]"
     >
       <defs>
         <linearGradient id="bd-top" x1="12" y1="8" x2="52" y2="28" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffffff" />
-          <stop offset="0.45" stopColor="#e4e4e7" />
-          <stop offset="1" stopColor="#a1a1aa" />
+          <stop stopColor="#e8fff0" />
+          <stop offset="0.45" stopColor="#3dd68c" />
+          <stop offset="1" stopColor="#009b3a" />
         </linearGradient>
         <linearGradient id="bd-left" x1="32" y1="18" x2="8" y2="56" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#f4f4f5" />
-          <stop offset="1" stopColor="#52525b" />
+          <stop stopColor="#00b344" />
+          <stop offset="1" stopColor="#004d1f" />
         </linearGradient>
         <linearGradient id="bd-right" x1="32" y1="18" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffffff" />
-          <stop offset="0.5" stopColor="#d4d4d8" />
-          <stop offset="1" stopColor="#3f3f46" />
+          <stop stopColor="#f5d76e" />
+          <stop offset="0.5" stopColor="#e8a317" />
+          <stop offset="1" stopColor="#6b4a08" />
         </linearGradient>
         <linearGradient id="bd-bottom" x1="32" y1="28" x2="32" y2="58" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#e4e4e7" />
-          <stop offset="1" stopColor="#18181b" />
+          <stop stopColor="#9fe6bc" />
+          <stop offset="1" stopColor="#0a1f12" />
         </linearGradient>
       </defs>
       {/* Crown */}
@@ -58,7 +58,7 @@ function DiamondMark({ size }: { size: number }) {
       <path d="M24 14 L28 20 L34 16 Z" fill="white" opacity="0.85" />
       <path
         d="M12 22 L20 10 H44 L52 22 L32 56 Z"
-        stroke="rgba(255,255,255,0.45)"
+        stroke="rgba(212,245,224,0.5)"
         strokeWidth="1.2"
         fill="none"
       />

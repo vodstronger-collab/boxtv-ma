@@ -38,8 +38,8 @@ const outfit = Outfit({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-    { media: "(prefers-color-scheme: light)", color: "#050505" },
+    { media: "(prefers-color-scheme: dark)", color: "#07110c" },
+    { media: "(prefers-color-scheme: light)", color: "#07110c" },
   ],
   width: "device-width",
   initialScale: 1,

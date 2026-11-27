@@ -14,7 +14,7 @@ export function Header() {
   const { locale, setLocale, t } = useI18n();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[rgba(0,155,58,0.2)] bg-[#07110c]/85 backdrop-blur-xl">
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Logo priority />
 
@@ -23,7 +23,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-muted)] transition hover:bg-white/5 hover:text-white"
+              className="rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-muted)] transition hover:bg-[rgba(0,155,58,0.12)] hover:text-white"
             >
               {t.nav[item.key]}
             </Link>
@@ -31,7 +31,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <div className="flex rounded-md border border-white/15 p-0.5 text-xs font-semibold">
+          <div className="flex rounded-md border border-[rgba(0,155,58,0.3)] p-0.5 text-xs font-semibold">
             {locales.map((code) => (
               <button
                 key={code}
@@ -39,7 +39,7 @@ export function Header() {
                 onClick={() => setLocale(code)}
                 className={`rounded px-2.5 py-1 transition ${
                   locale === code
-                    ? "bg-white text-black"
+                    ? "bg-[#009b3a] text-white"
                     : "text-[var(--text-muted)]"
                 }`}
                 aria-pressed={locale === code}
@@ -64,7 +64,7 @@ export function Header() {
 
         <button
           type="button"
-          className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 bg-black lg:hidden"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-[rgba(0,155,58,0.3)] bg-[#07110c] lg:hidden"
           aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -81,7 +81,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-[#0c0c0e] lg:hidden">
+        <div className="border-t border-[rgba(0,155,58,0.2)] bg-[#0a1610] lg:hidden">
           <nav className="container-page flex flex-col gap-1 py-4" aria-label={t.nav.mobileAria}>
             <div className="mb-2 flex gap-2 px-1">
               {locales.map((code) => (
@@ -91,8 +91,8 @@ export function Header() {
                   onClick={() => setLocale(code)}
                   className={`rounded-md px-3 py-1 text-xs font-semibold ${
                     locale === code
-                      ? "bg-white text-black"
-                      : "border border-white/15 text-[var(--text-muted)]"
+                      ? "bg-[#009b3a] text-white"
+                      : "border border-[rgba(0,155,58,0.3)] text-[var(--text-muted)]"
                   }`}
                 >
                   {localeLabels[code]}
@@ -103,7 +103,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-3 py-2.5 text-[var(--text)] hover:bg-white/5"
+                className="rounded-lg px-3 py-2.5 text-[var(--text)] hover:bg-[rgba(0,155,58,0.12)]"
                 onClick={() => setOpen(false)}
               >
                 {t.nav[item.key]}

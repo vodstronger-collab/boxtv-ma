@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/",
+        destination: "/iptv",
+        permanent: true,
+      },
       ...legacyRedirects.map((r) => ({
         source: r.source,
         destination: r.destination,

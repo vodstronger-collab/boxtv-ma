@@ -13,12 +13,12 @@ export function PricingCard({ plan }: { plan: PricingPlan }) {
     <article
       className={`panel relative flex h-full flex-col p-6 ${
         plan.featured
-          ? "border-white/35 shadow-[0_0_0_1px_rgba(255,255,255,0.15),0_24px_60px_rgba(0,0,0,0.55)]"
+          ? "border-[rgba(232,163,23,0.55)] ring-1 ring-[rgba(0,155,58,0.35)]"
           : ""
       }`}
     >
       {badge ? (
-        <span className="absolute -top-3 right-4 bg-gradient-to-r from-zinc-200 to-white px-3 py-1 text-xs font-bold tracking-widest text-black">
+        <span className="absolute -top-3 right-4 bg-gradient-to-r from-[#e8a317] to-[#f0c14a] px-3 py-1 text-xs font-bold tracking-widest text-[#1a1200]">
           {badge}
         </span>
       ) : null}
@@ -33,7 +33,7 @@ export function PricingCard({ plan }: { plan: PricingPlan }) {
       <ul className="mt-6 flex-1 space-y-2.5 text-sm text-[var(--text-muted)]">
         {localized.features.map((f) => (
           <li key={f} className="flex gap-2">
-            <span className="text-zinc-300">✓</span>
+            <span className="text-[var(--accent)]">✓</span>
             <span>{f}</span>
           </li>
         ))}

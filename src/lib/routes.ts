@@ -1,15 +1,15 @@
 import { SITE_URL } from "./constants";
 import { legalPages } from "./legal";
 import { blogPostPath, blogPosts } from "./blog";
-import { LOCALE_PREFIX, withLocale } from "./locale";
+import { withLocale } from "./locale";
 
 /**
  * Canonical French URL slugs — single source of truth for SEO, nav, sitemap.
- * All public pages are under `/fr` by default (no redirect required).
+ * Home lives at `/iptv`; other pages stay under `/fr`.
  * No trailing slash (matches next.config trailingSlash: false).
  */
 export const PATHS = {
-  home: LOCALE_PREFIX,
+  home: "/iptv",
   abonnement: withLocale("/abonnement-iptv"),
   fonctionnalites: withLocale("/fonctionnalites"),
   guide: withLocale("/guide"),
@@ -83,11 +83,11 @@ export const publicRoutes: PublicRoute[] = [
 ];
 
 export function absolutePublicUrl(path: string): string {
-  if (!path || path === "/") return `${SITE_URL}${LOCALE_PREFIX}`;
+  if (!path || path === "/") return `${SITE_URL}${PATHS.home}`;
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/** Legacy / English slugs → French `/fr` destinations (301). */
+/** Legacy / English slugs → French destinations (301). */
 export const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/guide-installation", destination: PATHS.guide },
   { source: "/pricing", destination: PATHS.abonnement },
@@ -99,7 +99,7 @@ export const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/installation", destination: PATHS.guide },
   { source: "/about", destination: PATHS.home },
   { source: "/home", destination: PATHS.home },
-  { source: "/iptv", destination: PATHS.abonnement },
+  { source: "/fr", destination: PATHS.home },
   { source: "/iptv-maroc", destination: PATHS.abonnement },
   { source: "/rss", destination: PATHS.fluxRss },
   { source: "/rss.xml", destination: PATHS.fluxRss },

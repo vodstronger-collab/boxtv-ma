@@ -384,6 +384,6 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     externalLinks: [],
-    relatedInternal: [{ href: "/fr", label: "Découvrir Boxtv.ma" }],
+    relatedInternal: [{ href: "/iptv", label: "Découvrir Boxtv.ma" }],
   },
 ];
