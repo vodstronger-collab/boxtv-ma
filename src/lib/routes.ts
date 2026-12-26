@@ -55,7 +55,7 @@ export const publicRoutes: PublicRoute[] = [
   },
   { path: PATHS.guide, changeFrequency: "weekly", priority: 0.8, lastmod: SITE_CONTENT_LASTMOD },
   { path: PATHS.faq, changeFrequency: "monthly", priority: 0.7, lastmod: SITE_CONTENT_LASTMOD },
-  { path: PATHS.blog, changeFrequency: "weekly", priority: 0.75, lastmod: SITE_CONTENT_LASTMOD },
+  { path: PATHS.blog, changeFrequency: "weekly", priority: 0.75, lastmod: blogPosts[0].date },
   {
     path: PATHS.contact,
     changeFrequency: "monthly",

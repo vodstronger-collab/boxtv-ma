@@ -8,6 +8,8 @@ export type BlogExternalLink = {
 export type BlogSection = {
   heading: string;
   paragraphs: string[];
+  list?: string[];
+  table?: { headers: string[]; rows: string[][] };
 };
 
 export type BlogPost = {
@@ -22,6 +24,8 @@ export type BlogPost = {
   sections: BlogSection[];
   /** Contextual dofollow backlink(s) for partner sites. */
   externalLinks: BlogExternalLink[];
+  /** Rendered on the page and as FAQPage structured data. */
+  faq?: { question: string; answer: string }[];
   relatedInternal?: { href: string; label: string }[];
 };
 
@@ -34,6 +38,147 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "abonnement-iptv-maroc-smartplay-vps-dns",
+    title: "Abonnement IPTV Maroc 2027 : Smart Play, l'IPTV sur VPS",
+    excerpt:
+      "Serveurs VPS, DNS régénéré automatiquement, prix dès 300 DH par an : comment Smart Play aborde l'IPTV nouvelle génération au Maroc, et ce qu'il faut vérifier avant d'acheter.",
+    category: "Analyse",
+    date: "2026-12-26",
+    metaDescription:
+      "Abonnement IPTV Maroc 2027 : Smart Play mise sur le VPS et le DNS automatique pour un flux plus fluide. Prix, débit, appareils et conseils d'achat.",
+    keywords: [
+      "IPTV Maroc",
+      "abonnement IPTV",
+      "abonnement IPTV Maroc",
+      "abonnement IPTV Maroc 2027",
+      "acheter IPTV",
+      "acheter IPTV Maroc",
+      "meilleur IPTV Maroc",
+      "IPTV VPS",
+      "IPTV sans coupure",
+      "prix IPTV Maroc",
+      "Smart Play IPTV",
+    ],
+    sections: [
+      {
+        heading: "IPTV Maroc : pourquoi l'image se bloque au pire moment",
+        paragraphs: [
+          "Le match commence, l'image se fige, le cercle de chargement tourne. Quand cela arrive, on accuse souvent la connexion internet. Pourtant, si vos autres vidéos passent bien au même moment, le problème vient probablement du serveur.",
+          "Beaucoup d'offres d'IPTV au Maroc reposent sur un hébergement mutualisé : un grand nombre d'abonnés se partagent la même machine. En journée, tout va bien. Le soir d'un grand match, tout le monde se connecte en même temps et la machine sature.",
+          "Pour 2027, une nouvelle génération d'abonnement IPTV s'attaque à ce point précis : l'infrastructure. C'est l'approche de Smart Play, qui combine hébergement sur VPS et DNS régénéré automatiquement.",
+        ],
+      },
+      {
+        heading: "Smart Play : la méthode VPS et DNS automatique",
+        paragraphs: [
+          "Un VPS (serveur privé virtuel) dispose d'une part de processeur et de mémoire qui lui est attribuée. Un pic d'activité chez un voisin pèse donc moins sur votre flux que sur un hébergement mutualisé classique. Smart Play indique aussi limiter le nombre d'abonnés par serveur, ce qui compte autant que la puissance de la machine.",
+          "Le DNS, lui, fait le lien entre l'adresse enregistrée dans votre application et le serveur qui diffuse. Avec une adresse figée, un changement de serveur peut vous obliger à ressaisir vos accès. Avec un DNS régénéré automatiquement, l'adresse est mise à jour côté fournisseur et votre application retrouve le bon serveur.",
+          "Les deux techniques sont complémentaires : le VPS aide à garder un flux régulier, le DNS automatique réduit les interruptions quand un serveur change. Les formules sont détaillées sur le site :",
+        ],
+      },
+      {
+        heading: "Hébergement mutualisé ou VPS : la comparaison",
+        paragraphs: [
+          "Voici ce qui change concrètement pour un abonné :",
+        ],
+        table: {
+          headers: ["Critère", "IPTV mutualisé, DNS fixe", "IPTV sur VPS, DNS automatique"],
+          rows: [
+            ["Ressources serveur", "Partagées entre tous", "Attribuées à chaque VPS"],
+            ["Soirs de match", "Risque de saturation élevé", "Charge mieux répartie"],
+            ["Changement de serveur", "Accès parfois à ressaisir", "Adresse mise à jour automatiquement"],
+            ["Passage d'une chaîne à l'autre", "Variable selon l'affluence", "Plus régulier"],
+          ],
+        },
+      },
+      {
+        heading: "Prix d'un abonnement IPTV Maroc chez Smart Play",
+        paragraphs: [
+          "Smart Play propose trois formules de 12 mois, réglées en une seule fois et sans renouvellement automatique. Tarifs et caractéristiques affichés sur smartplay.ma en décembre 2026 :",
+        ],
+        table: {
+          headers: ["Formule", "Prix pour 12 mois", "Qualité", "Pour qui ?"],
+          rows: [
+            ["Smart Classic", "300 DH", "HD / Full HD", "Un usage quotidien, sans besoin de 4K"],
+            ["Smart Plus", "450 DH", "HD / Full HD / 4K", "Le sport et une TV 4K, avec support prioritaire"],
+            ["Smart Ultime", "600 DH", "Full HD / 4K UHD", "Ceux qui veulent un serveur dédié"],
+          ],
+        },
+      },
+      {
+        heading: "Acheter IPTV au Maroc : 6 points à vérifier",
+        paragraphs: [
+          "Avant d'acheter un abonnement IPTV, chez Smart Play ou ailleurs, prenez cinq minutes pour contrôler ces points :",
+        ],
+        list: [
+          "L'infrastructure : le fournisseur explique-t-il où et comment ses flux sont hébergés ?",
+          "Le remboursement : Smart Play annonce 30 jours à partir de l'activation. Lisez toujours les conditions générales.",
+          "Les droits de diffusion : demandez qui les détient. Smart Play y consacre une page sur son site.",
+          "Les appareils : vérifiez la compatibilité de votre TV et le nombre d'écrans utilisables en même temps.",
+          "Le support : posez une question avant de payer et observez le délai de réponse.",
+          "Le prix total : confirmez la durée exacte et l'absence de frais d'activation.",
+        ],
+      },
+      {
+        heading: "Quel débit et quels appareils pour un IPTV fluide ?",
+        paragraphs: [
+          "Même le meilleur serveur ne compense pas un Wi-Fi faible. Smart Play recommande environ 5 Mb/s en SD, 10 Mb/s en HD et 20 Mb/s en 4K. Gardez une marge si plusieurs personnes utilisent la connexion.",
+          "Le service est annoncé compatible avec les Smart TV Samsung, LG, Hisense et Android TV, les box Android, le Fire TV Stick, les smartphones, les tablettes et les PC. L'accès se fait par code Xtream ou lien M3U.",
+          "Pour la 4K, branchez la TV ou la box en Ethernet si possible. Sinon, utilisez le Wi-Fi 5 GHz et rapprochez le routeur.",
+        ],
+      },
+      {
+        heading: "Smart Play est-il le meilleur IPTV Maroc en 2027 ?",
+        paragraphs: [
+          "Le meilleur IPTV Maroc dépend de votre usage : une TV Full HD au salon n'a pas les mêmes besoins qu'un passionné de sport équipé en 4K. Smart Play a un argument solide, celui de traiter la stabilité à la source, côté serveur.",
+          "Le bon réflexe : choisissez la formule adaptée à votre écran, puis testez-la un soir de grande affluence pendant la période de remboursement. C'est là qu'un abonnement IPTV montre sa vraie valeur.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Quel est le prix d'un abonnement IPTV au Maroc en 2027 ?",
+        answer:
+          "Chez Smart Play, les formules de 12 mois coûtent 300, 450 ou 600 DH selon la qualité d'image et le niveau de service (tarifs relevés en décembre 2026).",
+      },
+      {
+        question: "Que change un VPS pour l'IPTV ?",
+        answer:
+          "Un VPS dispose de ressources attribuées. Le flux dépend donc moins de l'activité des autres utilisateurs, ce qui aide à limiter les blocages aux heures de pointe.",
+      },
+      {
+        question: "À quoi sert un DNS régénéré automatiquement ?",
+        answer:
+          "Il met à jour l'adresse du serveur côté fournisseur. En cas de changement de serveur, l'application retrouve le bon serveur, en principe sans ressaisir les accès.",
+      },
+      {
+        question: "Peut-on tester Smart Play avant d'acheter ?",
+        answer:
+          "Smart Play ne propose pas d'essai gratuit, mais annonce un remboursement intégral pendant 30 jours à partir de l'activation.",
+      },
+      {
+        question: "Comment acheter un abonnement IPTV Maroc chez Smart Play ?",
+        answer:
+          "Choisissez une formule sur smartplay.ma et remplissez le formulaire de commande. La confirmation se fait sur WhatsApp et l'accès est activé après le paiement.",
+      },
+    ],
+    externalLinks: [
+      {
+        href: "https://smartplay.ma/",
+        anchor: "Smart Play, abonnement IPTV Maroc",
+      },
+      {
+        href: "https://smartplay.ma/abonnement-iptv-maroc-prix",
+        anchor: "Prix et formules Smart Play",
+      },
+    ],
+    relatedInternal: [
+      { href: "/fr/abonnement-iptv", label: "Comparer avec les tarifs Boxtv.ma" },
+      { href: "/fr/blog/debit-internet-4k-iptv", label: "Quel débit pour l'IPTV 4K ?" },
+      { href: "/fr/guide", label: "Guide d'installation IPTV" },
+    ],
+  },
   {
     slug: "abonnement-iptv-maroc-ondima-guide",
     title: "Abonnement IPTV Maroc : pourquoi Ondima reste une référence en 2026",

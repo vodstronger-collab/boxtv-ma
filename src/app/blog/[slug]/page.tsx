@@ -54,11 +54,23 @@ export default async function BlogArticlePage({ params }: Props) {
     url,
   };
 
+  const faqSchema = post.faq && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: post.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
   return (
     <SiteShell>
       <JsonLd
         data={[
           articleSchema,
+          ...(faqSchema ? [faqSchema] : []),
           breadcrumbSchema([
             { name: "Accueil", path: PATHS.home },
             { name: "Blog", path: PATHS.blog },
@@ -117,9 +129,55 @@ export default async function BlogArticlePage({ params }: Props) {
                         )}
                     </p>
                   ))}
+                  {section.list && (
+                    <ul className="list-disc space-y-2 pl-5">
+                      {section.list.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.table && (
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-[var(--border)] text-white">
+                            {section.table.headers.map((header) => (
+                              <th key={header} scope="col" className="py-3 pr-4 font-semibold">
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row) => (
+                            <tr key={row[0]} className="border-b border-[var(--border)] align-top">
+                              {row.map((cell, cellIndex) => (
+                                <td key={cellIndex} className="py-3 pr-4">
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
                 </div>
               </section>
             ))}
+            {post.faq && (
+              <section>
+                <h2 className="mb-3 text-xl font-semibold text-white">Questions fréquentes</h2>
+                <div className="space-y-5 leading-relaxed text-[var(--text-muted)]">
+                  {post.faq.map((item) => (
+                    <div key={item.question}>
+                      <h3 className="mb-1 font-semibold text-white">{item.question}</h3>
+                      <p>{item.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
           {post.externalLinks.length > 0 && (
